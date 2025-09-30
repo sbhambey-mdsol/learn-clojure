@@ -1,0 +1,603 @@
+; This is the Calva REPL Window.
+; It's just a file, really, with some special treatment from Calva.
+; Use it as a REPL input prompt if you like. (When the REPL is connected.)
+; TIPS: The keyboard shortcut `ctrl+alt+o r` shows and focuses this window
+; Please see https://calva.io/repl-window/ for more info.
+; Happy coding! ♥️
+
+; TIPS: As with any Clojure file when the REPL is connected:
+; - `alt+enter` evaluates the current top level form.
+; - `ctrl+enter` evaluates the current form.
+; Special for this file:
+; - `alt+up` and `alt+down` traverse up and down the REPL command history
+;    when the cursor is after the last contents at the prompt
+; 
+; See also the Calva Inspector: https://calva.io/inspector/
+
+PLEASE NOTE
+We will update the default location of this file.
+The new default location will be
+  "<projectRootPath>/.calva/repl.calva-repl"
+For now the legacy path is used by default.
+To give yourself a smooth transition, you can opt in
+to the change, by configuring this setting as false:
+  "calva.useLegacyReplWindowPath"
+and then add "**/.calva/repl.calva-repl" to your ".gitignore" file.
+
+
+This file is configured as the output destination for all REPL output.
+You can configure this with the setting:
+  "calva.outputDestinations"
+
+
+; Jacking in...
+; Connecting using "Leiningen" project type.
+; You can make Calva auto-select this.
+;   - See https://calva.io/connect-sequences/
+; 
+
+; Starting Jack-in: (cd /Users/sbhambey/Desktop/guestbook; lein update-in :dependencies conj '[nrepl,"1.3.1"]' -- update-in :plugins conj '[cider/cider-nrepl,"0.55.4"]' -- update-in '[:repl-options,:nrepl-middleware]' conj '["cider.nrepl/cider-middleware"]' -- with-profile +uberjar repl :headless)
+; Using host:port 127.0.0.1:65357 ...
+; Hooking up nREPL sessions ...
+; Connected session: clj
+; Evaluating code from settings: 'calva.autoEvaluateCode.onConnect.clj'
+nil
+clj꞉user꞉> 
+"Please see https://calva.io/output/#about-stdout-in-the-repl-window
+about why stdout printed to this file is prepended with `;` to be line comments."
+clj꞉user꞉> 
+; Jack-in done.
+clj꞉user꞉> (in-ns 'guestbook.db.core)
+#namespace[guestbook.db.core]
+clj꞉guestbook.db.core꞉> 
+(conman/bind-connection *db* "sql/queries.sql")
+{:snips {}, :fns {:save-message! {:meta {:doc "creates a new message using the name and message keys", :command :!, :result :n, :file "sql/queries.sql", :line 1, :arglists ([db] [db params] [db params options & command-options])}, :fn #function[conman.core/try-query/fn--12215/fn--12216]}, :get-messages {:meta {:doc "selects all available messages", :command :?, :result :*, :file "sql/queries.sql", :line 7, :arglists ([db] [db params] [db params options & command-options])}, :fn #function[conman.core/try-query/fn--12215/fn--12216]}}}
+clj꞉guestbook.db.core꞉> 
+(get-messages)
+; Execution error (ClassCastException) at guestbook.db.core/fn (core.clj:10).
+; class mount.core.DerefableState cannot be cast to class clojure.lang.IFn (mount.core.DerefableState is in unnamed module of loader clojure.lang.DynamicClassLoader @4b2a30d; clojure.lang.IFn is in unnamed module of loader 'app')
+clj꞉guestbook.db.core꞉> (get-messages)
+; Execution error (ClassCastException) at guestbook.db.core/fn (core.clj:10).
+; class mount.core.DerefableState cannot be cast to class clojure.lang.IFn (mount.core.DerefableState is in unnamed module of loader clojure.lang.DynamicClassLoader @4b2a30d; clojure.lang.IFn is in unnamed module of loader 'app')
+clj꞉guestbook.db.core꞉> 
+monitor-exit
+; Syntax error compiling at (.calva/output-window/output.calva-repl:0:0).
+; Unable to resolve symbol: monitor-exit in this context
+clj꞉guestbook.db.core꞉> 
+; nREPL Connection was closed
+; Jacking in...
+; Connecting using "Leiningen" project type.
+; You can make Calva auto-select this.
+;   - See https://calva.io/connect-sequences/
+; 
+
+; Starting Jack-in: (cd /Users/sbhambey/Desktop/guestbook; lein update-in :dependencies conj '[nrepl,"1.3.1"]' -- update-in :plugins conj '[cider/cider-nrepl,"0.55.4"]' -- update-in '[:repl-options,:nrepl-middleware]' conj '["cider.nrepl/cider-middleware"]' -- with-profile +uberjar repl :headless)
+; Using host:port 127.0.0.1:49645 ...
+; Hooking up nREPL sessions ...
+; Connected session: clj
+; Evaluating code from settings: 'calva.autoEvaluateCode.onConnect.clj'
+nil
+clj꞉user꞉> 
+; Jack-in done.
+clj꞉user꞉> 
+(start)
+; 507776 ERROR com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Exception during pool initialization.
+; org.h2.jdbc.JdbcSQLNonTransientConnectionException: Database may be already in use: null. Possible solutions: close all other connection(s); use the server mode [90020-200]
+; 	at org.h2.message.DbException.getJdbcSQLException(DbException.java:622)
+; 	at org.h2.message.DbException.getJdbcSQLException(DbException.java:429)
+; 	at org.h2.message.DbException.get(DbException.java:194)
+; 	at org.h2.mvstore.db.MVTableEngine$Store.convertIllegalStateException(MVTableEngine.java:206)
+; 	at org.h2.mvstore.db.MVTableEngine$Store.open(MVTableEngine.java:182)
+; 	at org.h2.mvstore.db.MVTableEngine.init(MVTableEngine.java:103)
+; 	at org.h2.engine.Database.getPageStore(Database.java:2659)
+; 	at org.h2.engine.Database.open(Database.java:675)
+; 	at org.h2.engine.Database.openDatabase(Database.java:307)
+; 	at org.h2.engine.Database.<init>(Database.java:301)
+; 	at org.h2.engine.Engine.openSession(Engine.java:74)
+; 	at org.h2.engine.Engine.openSession(En
+gine.java:192)
+; 	at org.h2.engine.Engine.createSessionAndValidate(Engine.java:171)
+; 	at org.h2.engine.Engine.createSession(Engine.java:166)
+; 	at org.h2.engine.Engine.createSession(Engine.java:29)
+; 	at org.h2.engine.SessionRemote.connectEmbeddedOrServer(SessionRemote.java:340)
+; 	at org.h2.jdbc.JdbcConnection.<init>(JdbcConnection.java:173)
+; 	at org.h2.jdbc.JdbcConnection.<init>(JdbcConnection.java:152)
+; 	at org.h2.Driver.connect(Driver.java:69)
+; 	at com.zaxxer.hikari.util.DriverDataSource.getConnection(DriverDataSource.java:121)
+; 	at com.zaxxer.hikari.pool.PoolBase.newConnection(PoolBase.java:358)
+; 	at com.zaxxer.hikari.pool.PoolBase.newPoolEntry(PoolBase.java:206)
+; 	at com.zaxxer.hikari.pool.HikariPool.createPoolEntry(HikariPool.java:477)
+; 	at com.zaxxer.hikari.pool.HikariPool.checkFailFast(HikariPool.java:560)
+; 	at com.zaxxer.hikari.pool.HikariPool.<init>(HikariPool.java:115)
+; 	at com.zaxxer.hikari.HikariDataSource.<init>(HikariDataSource.java:81)
+; 	at hikari_cp.core$make_datasource.invokeStatic(core.clj:268)
+; 	at hikari_cp.core$make_datasource.invoke(core.clj:265)
+; 	at conman.core$connect_BANG_.invokeStatic(core.clj:162)
+; 	at conman.core$connect_BANG_.invoke(core.clj:158)
+; 	at guestbook.db.core$fn__18239.invokeStatic(core.clj:10)
+; 	at guestbook.db.core$fn__18239.invoke(core.clj:9)
+; 	at mount.core$record_BANG_.invokeStatic(core.cljc:74)
+; 	at mount.core$record_BANG_.invoke(core.cljc:73)
+; 	at mount.core$up$fn__435.invoke(core.cljc:81)
+; 	at mount.core$up.invokeStatic(core.cljc:80)
+; 	at mount.core$up.invoke(core.cljc:78)
+; 	at mount.core$bring.invokeStatic(core.cljc:247)
+; 	at mount.core$bring.invoke(core.cljc:239)
+; 	at mount.core$start.invokeStatic(core.cljc:289)
+; 	at mount.core$start.doInvoke(core.cljc:281)
+; 	at clojure.lang.RestFn.applyTo(RestFn.java:137)
+; 	at clojure.core$apply.invokeStatic(core.clj:665)
+; 	at clojure.core$apply.invoke(core.clj:660)
+; 	at mount.core$start_without.invokeStatic(core.cljc:409)
+; 	at mount.core$start_without.doInvoke(core.cljc:403)
+; 	at clojure.lang.RestFn.invoke(RestFn.java:408)
+; 	at user$start.invokeStatic(user.clj:22)
+; 	at user$start.invoke(user.clj:18)
+; 	at user$eval26447.invokeStatic(NO_SOURCE_FILE:83)
+; 	at user$eval26447.invoke(NO_SOURCE_FILE:83)
+; 	at clojure.lang.Compiler.eval(Compiler.java:7177)
+; 	at nrepl.middleware.interruptible_eval$evaluator$run__15273$fn__15284.invoke(interruptible_eval.clj:106)
+; 	at nrepl.middleware.interruptible_eval$evaluator$run__15273.invoke(interruptible_eval.clj:101)
+; 	at nrepl.middleware.session$session_exec$session_loop__15356.invoke(session.clj:230)
+; 	at nrepl.SessionThread.run(SessionThread.java:21)
+; Caused by: java.lang.IllegalStateException: The file is locked: nio:/Users/sbhambey/Desktop/guestbook/guestbook_dev.db.mv.db [1.4.200/7]
+; 	at org.h2.mvstore.DataUtils.newIllegalStateException(DataUtils.java:950)
+; 	at org.h2.mvstore.FileStore.open(FileStore.java:172)
+; 	at org.h2.mvstore.MVStore.<init>(MVStore.java:381)
+; 	at org.h2.mvstore.MVStore$Builder.open(MVStore.java:3579)
+; 	at org.h2.mvstore.db.MVTableEngine$Store.open(MVTableEngine.java:170)
+; 	... 51 common frames omitted
+; Execution error (IllegalStateException) at org.h2.mvstore.DataUtils/newIllegalStateException (DataUtils.java:950).
+; The file is locked: nio:/Users/sbhambey/Desktop/guestbook/guestbook_dev.db.mv.db [1.4.200/7]
+clj꞉user꞉> (start)
+; 547046 ERROR com.zaxxer.hikari.pool.HikariPool - HikariPool-2 - Exception during pool initialization.
+; org.h2.jdbc.JdbcSQLNonTransientConnectionException: Database may be already in use: null. Possible solutions: close all other connection(s); use the server mode [90020-200]
+; 	at org.h2.message.DbException.getJdbcSQLException(DbException.java:622)
+; 	at org.h2.message.DbException.getJdbcSQLException(DbException.java:429)
+; 	at org.h2.message.DbException.get(DbException.java:194)
+; 	at org.h2.mvstore.db.MVTableEngine$Store.convertIllegalStateException(MVTableEngine.java:206)
+; 	at org.h2.mvstore.db.MVTableEngine$Store.open(MVTableEngine.java:182)
+; 	at org.h2.mvstore.db.MVTableEngine.init(MVTableEngine.java:103)
+; 	at org.h2.engine.Database.getPageStore(Database.java:2659)
+; 	at org.h2.engine.Database.open(Database.java:675)
+; 	at org.h2.engine.Database.openDatabase(Database.java:307)
+; 	at org.h2.engine.Database.<init>(Database.java:301)
+; 	at org.h2.engine.Engine.openSession(Engine.java:74)
+; 	at org.h2.engine.Engine.openSession(En
+gine.java:192)
+; 	at org.h2.engine.Engine.createSessionAndValidate(Engine.java:171)
+; 	at org.h2.engine.Engine.createSession(Engine.java:166)
+; 	at org.h2.engine.Engine.createSession(Engine.java:29)
+; 	at org.h2.engine.SessionRemote.connectEmbeddedOrServer(SessionRemote.java:340)
+; 	at org.h2.jdbc.JdbcConnection.<init>(JdbcConnection.java:173)
+; 	at org.h2.jdbc.JdbcConnection.<init>(JdbcConnection.java:152)
+; 	at org.h2.Driver.connect(Driver.java:69)
+; 	at com.zaxxer.hikari.util.DriverDataSource.getConnection(DriverDataSource.java:121)
+; 	at com.zaxxer.hikari.pool.PoolBase.newConnection(PoolBase.java:358)
+; 	at com.zaxxer.hikari.pool.PoolBase.newPoolEntry(PoolBase.java:206)
+; 	at com.zaxxer.hikari.pool.HikariPool.createPoolEntry(HikariPool.java:477)
+; 	at com.zaxxer.hikari.pool.HikariPool.checkFailFast(HikariPool.java:560)
+; 	at com.zaxxer.hikari.pool.HikariPool.<init>(HikariPool.java:115)
+; 	at com.zaxxer.hikari.HikariDataSource.<init>(HikariDataSource.java:81)
+; 	at hikari_cp.core$make_datasource.invokeStatic(core.clj:268)
+; 	at hikari_cp.core$make_datasource.invoke(core.clj:265)
+; 	at conman.core$connect_BANG_.invokeStatic(core.clj:162)
+; 	at conman.core$connect_BANG_.invoke(core.clj:158)
+; 	at guestbook.db.core$fn__18239.invokeStatic(core.clj:10)
+; 	at guestbook.db.core$fn__18239.invoke(core.clj:9)
+; 	at mount.core$record_BANG_.invokeStatic(core.cljc:74)
+; 	at mount.core$record_BANG_.invoke(core.cljc:73)
+; 	at mount.core$up$fn__435.invoke(core.cljc:81)
+; 	at mount.core$up.invokeStatic(core.cljc:80)
+; 	at mount.core$up.invoke(core.cljc:78)
+; 	at mount.core$bring.invokeStatic(core.cljc:247)
+; 	at mount.core$bring.invoke(core.cljc:239)
+; 	at mount.core$start.invokeStatic(core.cljc:289)
+; 	at mount.core$start.doInvoke(core.cljc:281)
+; 	at clojure.lang.RestFn.applyTo(RestFn.java:137)
+; 	at clojure.core$apply.invokeStatic(core.clj:665)
+; 	at clojure.core$apply.invoke(core.clj:660)
+; 	at mount.core$start_without.invokeStatic(core.cljc:409)
+; 	at mount.core$start_without.doInvoke(core.cljc:403)
+; 	at clojure.lang.RestFn.invoke(RestFn.java:408)
+; 	at user$start.invokeStatic(user.clj:22)
+; 	at user$start.invoke(user.clj:18)
+; 	at user$eval26488.invokeStatic(NO_SOURCE_FILE:152)
+; 	at user$eval26488.invoke(NO_SOURCE_FILE:152)
+; 	at clojure.lang.Compiler.eval(Compiler.java:7177)
+; 	at nrepl.middleware.interruptible_eval$evaluator$run__15273$fn__15284.invoke(interruptible_eval.clj:106)
+; 	at nrepl.middleware.interruptible_eval$evaluator$run__15273.invoke(interruptible_eval.clj:101)
+; 	at nrepl.middleware.session$session_exec$session_loop__15356.invoke(session.clj:230)
+; 	at nrepl.SessionThread.run(SessionThread.java:21)
+; Caused by: java.lang.IllegalStateException: The file is locked: nio:/Users/sbhambey/Desktop/guestbook/guestbook_dev.db.mv.db [1.4.200/7]
+; 	at org.h2.mvstore.DataUtils.newIllegalStateException(DataUtils.java:950)
+; 	at org.h2.mvstore.FileStore.open(FileStore.java:172)
+; 	at org.h2.mvstore.MVStore.<init>(MVStore.java:381)
+; 	at org.h2.mvstore.MVStore$Builder.open(MVStore.java:3579)
+; 	at org.h2.mvstore.db.MVTableEngine$Store.open(MVTableEngine.java:170)
+; 	... 51 common frames omitted
+; Execution error (IllegalStateException) at org.h2.mvstore.DataUtils/newIllegalStateException (DataUtils.java:950).
+; The file is locked: nio:/Users/sbhambey/Desktop/guestbook/guestbook_dev.db.mv.db [1.4.200/7]
+clj꞉user꞉> (restart)
+; 553584 ERROR com.zaxxer.hikari.pool.HikariPool - HikariPool-3 - Exception during pool initialization.
+; org.h2.jdbc.JdbcSQLNonTransientConnectionException: Database may be already in use: null. Possible solutions: close all other connection(s); use the server mode [90020-200]
+; 	at org.h2.message.DbException.getJdbcSQLException(DbException.java:622)
+; 	at org.h2.message.DbException.getJdbcSQLException(DbException.java:429)
+; 	at org.h2.message.DbException.get(DbException.java:194)
+; 	at org.h2.mvstore.db.MVTableEngine$Store.convertIllegalStateException(MVTableEngine.java:206)
+; 	at org.h2.mvstore.db.MVTableEngine$Store.open(MVTableEngine.java:182)
+; 	at org.h2.mvstore.db.MVTableEngine.init(MVTableEngine.java:103)
+; 	at org.h2.engine.Database.getPageStore(Database.java:2659)
+; 	at org.h2.engine.Database.open(Database.java:675)
+; 	at org.h2.engine.Database.openDatabase(Database.java:307)
+; 	at org.h2.engine.Database.<init>(Database.java:301)
+; 	at org.h2.engine.Engine.openSession(Engine.java:74)
+; 	at org.h2.engine.Engine.openSession(En
+gine.java:192)
+; 	at org.h2.engine.Engine.createSessionAndValidate(Engine.java:171)
+; 	at org.h2.engine.Engine.createSession(Engine.java:166)
+; 	at org.h2.engine.Engine.createSession(Engine.java:29)
+; 	at org.h2.engine.SessionRemote.connectEmbeddedOrServer(SessionRemote.java:340)
+; 	at org.h2.jdbc.JdbcConnection.<init>(JdbcConnection.java:173)
+; 	at org.h2.jdbc.JdbcConnection.<init>(JdbcConnection.java:152)
+; 	at org.h2.Driver.connect(Driver.java:69)
+; 	at com.zaxxer.hikari.util.DriverDataSource.getConnection(DriverDataSource.java:121)
+; 	at com.zaxxer.hikari.pool.PoolBase.newConnection(PoolBase.java:358)
+; 	at com.zaxxer.hikari.pool.PoolBase.newPoolEntry(PoolBase.java:206)
+; 	at com.zaxxer.hikari.pool.HikariPool.createPoolEntry(HikariPool.java:477)
+; 	at com.zaxxer.hikari.pool.HikariPool.checkFailFast(HikariPool.java:560)
+; 	at com.zaxxer.hikari.pool.HikariPool.<init>(HikariPool.java:115)
+; 	at com.zaxxer.hikari.HikariDataSource.<init>(HikariDataSource.java:81)
+; 	at hikari_cp.core$make_datasource.invokeStatic(core.clj:268)
+; 	at hikari_cp.core$make_datasource.invoke(core.clj:265)
+; 	at conman.core$connect_BANG_.invokeStatic(core.clj:162)
+; 	at conman.core$connect_BANG_.invoke(core.clj:158)
+; 	at guestbook.db.core$fn__18239.invokeStatic(core.clj:10)
+; 	at guestbook.db.core$fn__18239.invoke(core.clj:9)
+; 	at mount.core$record_BANG_.invokeStatic(core.cljc:74)
+; 	at mount.core$record_BANG_.invoke(core.cljc:73)
+; 	at mount.core$up$fn__435.invoke(core.cljc:81)
+; 	at mount.core$up.invokeStatic(core.cljc:80)
+; 	at mount.core$up.invoke(core.cljc:78)
+; 	at mount.core$bring.invokeStatic(core.cljc:247)
+; 	at mount.core$bring.invoke(core.cljc:239)
+; 	at mount.core$start.invokeStatic(core.cljc:289)
+; 	at mount.core$start.doInvoke(core.cljc:281)
+; 	at clojure.lang.RestFn.applyTo(RestFn.java:137)
+; 	at clojure.core$apply.invokeStatic(core.clj:665)
+; 	at clojure.core$apply.invoke(core.clj:660)
+; 	at mount.core$start_without.invokeStatic(core.cljc:409)
+; 	at mount.core$start_without.doInvoke(core.cljc:403)
+; 	at clojure.lang.RestFn.invoke(RestFn.java:408)
+; 	at user$start.invokeStatic(user.clj:22)
+; 	at user$start.invoke(user.clj:18)
+; 	at user$restart.invokeStatic(user.clj:33)
+; 	at user$restart.invoke(user.clj:29)
+; 	at user$eval26490.invokeStatic(NO_SOURCE_FILE:221)
+; 	at user$eval26490.invoke(NO_SOURCE_FILE:221)
+; 	at clojure.lang.Compiler.eval(Compiler.java:7177)
+; 	at nrepl.middleware.interruptible_eval$evaluator$run__15273$fn__15284.invoke(interruptible_eval.clj:106)
+; 	at nrepl.middleware.interruptible_eval$evaluator$run__15273.invoke(interruptible_eval.clj:101)
+; 	at nrepl.middleware.session$session_exec$session_loop__15356.invoke(session.clj:230)
+; 	at nrepl.SessionThread.run(SessionThread.java:21)
+; Caused by: java.lang.IllegalStateException: The file is locked: nio:/Users/sbhambey/Desktop/guestbook/guestbook_dev.db.mv.db [1.4.200/7]
+; 	at org.h2.mvstore.DataUtils.newIllegalStateException(DataUtils.java:950)
+; 	at org.h2.mvstore.FileStore.open(FileStore.java:172)
+; 	at org.h2.mvstore.MVStore.<init>(MVStore.java:381)
+; 	at org.h2.mvstore.MVStore$Builder.open(MVStore.java:3579)
+; 	at org.h2.mvstore.db.MVTableEngine$Store.open(MVTableEngine.java:170)
+; 	... 53 common frames omitted
+; Execution error (IllegalStateException) at org.h2.mvstore.DataUtils/newIllegalStateException (DataUtils.java:950).
+; The file is locked: nio:/Users/sbhambey/Desktop/guestbook/guestbook_dev.db.mv.db [1.4.200/7]
+clj꞉user꞉> (get-messages)
+
+; Syntax error compiling at (.calva/output-window/output.calva-repl:292:12).
+; Unable to resolve symbol: get-messages in this context
+clj꞉user꞉> (migrate)
+; 584757 INFO  migratus.core - Starting migrations
+; 584778 ERROR migratus.database - Error creating DB connection for {:connection-uri "uri-censored"}
+; org.h2.jdbc.JdbcSQLNonTransientConnectionException: Database may be already in use: null. Possible solutions: close all other connection(s); use the server mode [90020-200]
+; 	at org.h2.message.DbException.getJdbcSQLException(DbException.java:622)
+; 	at org.h2.message.DbException.getJdbcSQLException(DbException.java:429)
+; 	at org.h2.message.DbException.get(DbException.java:194)
+; 	at org.h2.mvstore.db.MVTableEngine$Store.convertIllegalStateException(MVTableEngine.java:206)
+; 	at org.h2.mvstore.db.MVTableEngine$Store.open(MVTableEngine.java:182)
+; 	at org.h2.mvstore.db.MVTableEngine.init(MVTableEngine.java:103)
+; 	at org.h2.engine.Database.getPageStore(Database.java:2659)
+; 	at org.h2.engine.Database.open(Database.java:675)
+; 	at org.h2.engine.Database.openDatabase(Database.java:307)
+; 	at org.h2.engine.Database.<init>(Database.java:301)
+; 	at org.h2.engine.Engine.openSession(Engine.java:74)
+; 	at org.h2.engine.Engine.openSession(Engine.java:192)
+; 	at org.h2.engine.Engine.createSessionAndValidate(Engine.java:171)
+; 	at org.h2.engine.Engine.createSession(Engine.java:166)
+; 	at org.h2.engine.Engine.createSession(Engine.java:29)
+; 	at org.h2.engine.SessionRemote.connectEmbeddedOrServer(SessionRemote.java:340)
+; 	at org.h2.jdbc.JdbcConnection.<init>(JdbcConnection.java:173)
+; 	at org.h2.jdbc.JdbcConnection.<init>(JdbcConnection.java:152)
+; 	at org.h2.Driver.connect(Driver.java:69)
+; 	at java.sql/java.sql.DriverManager.getConnection(DriverManager.java:682)
+; 	at java.sql/java.sql.DriverManager.getConnection(DriverManager.java:253)
+; 	at clojure.java.jdbc$get_connection.invokeStatic(jdbc.clj:382)
+; 	at clojure.java.jdbc$get_connection.invoke(jdbc.clj:274)
+; 	at clojure.java.jdbc$get_connection.invokeStatic(jdbc.clj:343)
+; 	at clojure.java.jdbc$get_connection.invoke(jdbc.clj:274)
+; 	at migratus.database$connect_STAR_$fn__17106.invoke(database.clj:122)
+; 	at migratus.database$connect_STAR_.invokeStatic(database.clj:121)
+; 	at migratus.database$connect_STAR_.invoke(database.clj:114)
+; 	at migratus.database.Database.connect(database.clj:270)
+; 	at migratus.core$run.invokeStatic(core.clj:52)
+; 	at migratus.core$run.invoke(core.clj:49)
+; 	at migratus.core$migrate.invokeStatic(core.clj:110)
+; 	at migratus.core$migrate.invoke(core.clj:105)
+; 	at luminus_migrations.core$fn__17306.invokeStatic(core.clj:44)
+; 	at luminus_migrations.core$fn__17306.invoke(core.clj:41)
+; 	at luminus_migrations.core$migrate.invokeStatic(core.clj:98)
+; 	at luminus_migrations.core$migrate.invoke(core.clj:84)
+; 	at user$migrate.invokeStatic(user.clj:51)
+; 	at user$migrate.invoke(user.clj:48)
+; 	at user$eval26493.invokeStatic(NO_SOURCE_FILE:296)
+; 	at user$eval26493.invoke(NO_SOURCE_FILE:296)
+; 	at clojure.lang.Compiler.eval(Compiler.java:7177)
+; 	at nrepl.middleware.interruptible_eval$evaluator$run__15273$fn__15284.invoke(interruptible_eval.clj:106)
+; 	at nrepl.middleware.interruptible_eval$evaluator$run__15273.invoke(interruptible_eval.clj:101)
+; 	at nrepl.middleware.session$session_exec$session_loop__15356.invoke(session.clj:230)
+; 	at nrepl.SessionThread.run(SessionThread.java:21)
+; Caused by: java.lang.IllegalStateException: The file is locked: nio:/Users/sbhambey/Desktop/guestbook/guestbook_dev.db.mv.db [1.4.200/7]
+; 	at org.h2.mvstore.DataUtils.newIllegalStateException(DataUtils.java:950)
+; 	at org.h2.mvstore.FileStore.open(FileStore.java:172)
+; 	at org.h2.mvstore.MVStore.<init>(MVStore.java:381)
+; 	at org.h2.mvstore.MVStore$Builder.open(MVStore.java:3579)
+; 	at org.h2.mvstore.db.MVTableEngine$Store.open(MVTableEngine.java:170)
+; 	... 41 common frames omitted
+; 584779 INFO  migratus.core - Ending migrations
+; Execution error (NullPointerException) at migratus.database/connect* (database.clj:130).
+; Cannot invoke "java.sql.Connection.setAutoCommit(boolean)" because "conn" is null
+clj꞉user꞉> ()
+; nREPL Connection was closed
+; Jacking in...
+; Connecting using "Leiningen" project type.
+; You can make Calva auto-select this.
+;   - See https://calva.io/connect-sequences/
+; 
+
+; Starting Jack-in: (cd /Users/sbhambey/Desktop/guestbook; lein update-in :dependencies conj '[nrepl,"1.3.1"]' -- update-in :plugins conj '[cider/cider-nrepl,"0.55.4"]' -- update-in '[:repl-options,:nrepl-middleware]' conj '["cider.nrepl/cider-middleware"]' -- with-profile +uberjar repl :headless)
+; Using host:port 127.0.0.1:50183 ...
+; Hooking up nREPL sessions ...
+; Connected session: clj
+; Evaluating code from settings: 'calva.autoEvaluateCode.onConnect.clj'
+nil
+clj꞉user꞉> 
+; Jack-in done.
+clj꞉user꞉> (restart)
+; 26580 ERROR com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Exception during pool initialization.
+; org.h2.jdbc.JdbcSQLNonTransientConnectionException: Database may be already in use: null. Possible solutions: close all other connection(s); use the server mode [90020-200]
+; 	at org.h2.message.DbException.getJdbcSQLException(DbException.java:622)
+; 	at org.h2.message.DbException.getJdbcSQLException(DbException.java:429)
+; 	at org.h2.message.DbException.get(DbException.java:194)
+; 	at org.h2.mvstore.db.MVTableEngine$Store.convertIllegalStateException(MVTableEngine.java:206)
+; 	at org.h2.mvstore.db.MVTableEngine$Store.open(MVTableEngine.java:182)
+; 	at org.h2.mvstore.db.MVTableEngine.init(MVTableEngine.java:103)
+; 	at org.h2.engine.Database.getPageStore(Database.java:2659)
+; 	at org.h2.engine.Database.open(Database.java:675)
+; 	at org.h2.engine.Database.openDatabase(Database.java:307)
+; 	at org.h2.engine.Database.<init>(Database.java:301)
+; 	at org.h2.engine.Engine.openSession(Engine.java:74)
+; 	at org.h2.engine.Engine.openSession(Eng
+ine.java:192)
+; 	at org.h2.engine.Engine.createSessionAndValidate(Engine.java:171)
+; 	at org.h2.engine.Engine.createSession(Engine.java:166)
+; 	at org.h2.engine.Engine.createSession(Engine.java:29)
+; 	at org.h2.engine.SessionRemote.connectEmbeddedOrServer(SessionRemote.java:340)
+; 	at org.h2.jdbc.JdbcConnection.<init>(JdbcConnection.java:173)
+; 	at org.h2.jdbc.JdbcConnection.<init>(JdbcConnection.java:152)
+; 	at org.h2.Driver.connect(Driver.java:69)
+; 	at com.zaxxer.hikari.util.DriverDataSource.getConnection(DriverDataSource.java:121)
+; 	at com.zaxxer.hikari.pool.PoolBase.newConnection(PoolBase.java:358)
+; 	at com.zaxxer.hikari.pool.PoolBase.newPoolEntry(PoolBase.java:206)
+; 	at com.zaxxer.hikari.pool.HikariPool.createPoolEntry(HikariPool.java:477)
+; 	at com.zaxxer.hikari.pool.HikariPool.checkFailFast(HikariPool.java:560)
+; 	at com.zaxxer.hikari.pool.HikariPool.<init>(HikariPool.java:115)
+; 	at com.zaxxer.hikari.HikariDataSource.<init>(HikariDataSource.java:81)
+; 	at hikari_cp.core$make_datasource.invokeStatic(core.clj:268)
+; 	at hikari_cp.core$make_datasource.invoke(core.clj:265)
+; 	at conman.core$connect_BANG_.invokeStatic(core.clj:162)
+; 	at conman.core$connect_BANG_.invoke(core.clj:158)
+; 	at guestbook.db.core$fn__18239.invokeStatic(core.clj:10)
+; 	at guestbook.db.core$fn__18239.invoke(core.clj:9)
+; 	at mount.core$record_BANG_.invokeStatic(core.cljc:74)
+; 	at mount.core$record_BANG_.invoke(core.cljc:73)
+; 	at mount.core$up$fn__435.invoke(core.cljc:81)
+; 	at mount.core$up.invokeStatic(core.cljc:80)
+; 	at mount.core$up.invoke(core.cljc:78)
+; 	at mount.core$bring.invokeStatic(core.cljc:247)
+; 	at mount.core$bring.invoke(core.cljc:239)
+; 	at mount.core$start.invokeStatic(core.cljc:289)
+; 	at mount.core$start.doInvoke(core.cljc:281)
+; 	at clojure.lang.RestFn.applyTo(RestFn.java:137)
+; 	at clojure.core$apply.invokeStatic(core.clj:665)
+; 	at clojure.core$apply.invoke(core.clj:660)
+; 	at mount.core$start_without.invokeStatic(core.cljc:409)
+; 	at mount.core$start_without.doInvoke(core.cljc:403)
+; 	at clojure.lang.RestFn.invoke(RestFn.java:408)
+; 	at user$start.invokeStatic(user.clj:22)
+; 	at user$start.invoke(user.clj:18)
+; 	at user$restart.invokeStatic(user.clj:33)
+; 	at user$restart.invoke(user.clj:29)
+; 	at user$eval26447.invokeStatic(NO_SOURCE_FILE:372)
+; 	at user$eval26447.invoke(NO_SOURCE_FILE:372)
+; 	at clojure.lang.Compiler.eval(Compiler.java:7177)
+; 	at nrepl.middleware.interruptible_eval$evaluator$run__15273$fn__15284.invoke(interruptible_eval.clj:106)
+; 	at nrepl.middleware.interruptible_eval$evaluator$run__15273.invoke(interruptible_eval.clj:101)
+; 	at nrepl.middleware.session$session_exec$session_loop__15356.invoke(session.clj:230)
+; 	at nrepl.SessionThread.run(SessionThread.java:21)
+; Caused by: java.lang.IllegalStateException: The file is locked: nio:/Users/sbhambey/Desktop/guestbook/guestbook_dev.db.mv.db [1.4.200/7]
+; 	at org.h2.mvstore.DataUtils.newIllegalStateException(DataUtils.java:950)
+; 	at org.h2.mvstore.FileStore.open(FileStore.java:172)
+; 	at org.h2.mvstore.MVStore.<init>(MVStore.java:381)
+; 	at org.h2.mvstore.MVStore$Builder.open(MVStore.java:3579)
+; 	at org.h2.mvstore.db.MVTableEngine$Store.open(MVTableEngine.java:170)
+; 	... 53 common frames omitted
+; Execution error (IllegalStateException) at org.h2.mvstore.DataUtils/newIllegalStateException (DataUtils.java:950).
+; The file is locked: nio:/Users/sbhambey/Desktop/guestbook/guestbook_dev.db.mv.db [1.4.200/7]
+clj꞉user꞉> 
+; 27604 ERROR com.zaxxer.hikari.pool.HikariPool - HikariPool-2 - Exception during pool initialization.
+; org.h2.jdbc.JdbcSQLNonTransientConnectionException: Database may be already in use: null. Possible solutions: close all other connection(s); use the server mode [90020-200]
+; 	at org.h2.message.DbException.getJdbcSQLException(DbException.java:622)
+; 	at org.h2.message.DbException.getJdbcSQLException(DbException.java:429)
+; 	at org.h2.message.DbException.get(DbException.java:194)
+; 	at org.h2.mvstore.db.MVTableEngine$Store.convertIllegalStateException(MVTableEngine.java:206)
+; 	at org.h2.mvstore.db.MVTableEngine$Store.open(MVTableEngine.java:182)
+; 	at org.h2.mvstore.db.MVTableEngine.init(MVTableEngine.java:103)
+; 	at org.h2.engine.Database.getPageStore(Database.java:2659)
+; 	at org.h2.engine.Database.open(Database.java:675)
+; 	at org.h2.engine.Database.openDatabase(Database.java:307)
+; 	at org.h2.engine.Database.<init>(Database.java:301)
+; 	at org.h2.engine.Engine.openSession(Engine.java:74)
+; 	at org.h2.engine.Engine.openSession(Eng
+ine.java:192)
+; 	at org.h2.engine.Engine.createSessionAndValidate(Engine.java:171)
+; 	at org.h2.engine.Engine.createSession(Engine.java:166)
+; 	at org.h2.engine.Engine.createSession(Engine.java:29)
+; 	at org.h2.engine.SessionRemote.connectEmbeddedOrServer(SessionRemote.java:340)
+; 	at org.h2.jdbc.JdbcConnection.<init>(JdbcConnection.java:173)
+; 	at org.h2.jdbc.JdbcConnection.<init>(JdbcConnection.java:152)
+; 	at org.h2.Driver.connect(Driver.java:69)
+; 	at com.zaxxer.hikari.util.DriverDataSource.getConnection(DriverDataSource.java:121)
+; 	at com.zaxxer.hikari.pool.PoolBase.newConnection(PoolBase.java:358)
+; 	at com.zaxxer.hikari.pool.PoolBase.newPoolEntry(PoolBase.java:206)
+; 	at com.zaxxer.hikari.pool.HikariPool.createPoolEntry(HikariPool.java:477)
+; 	at com.zaxxer.hikari.pool.HikariPool.checkFailFast(HikariPool.java:560)
+; 	at com.zaxxer.hikari.pool.HikariPool.<init>(HikariPool.java:115)
+; 	at com.zaxxer.hikari.HikariDataSource.<init>(HikariDataSource.java:81)
+; 	at hikari_cp.core$make_datasource.invokeStatic(core.clj:268)
+; 	at hikari_cp.core$make_datasource.invoke(core.clj:265)
+; 	at conman.core$connect_BANG_.invokeStatic(core.clj:162)
+; 	at conman.core$connect_BANG_.invoke(core.clj:158)
+; 	at guestbook.db.core$fn__18239.invokeStatic(core.clj:10)
+; 	at guestbook.db.core$fn__18239.invoke(core.clj:9)
+; 	at mount.core$record_BANG_.invokeStatic(core.cljc:74)
+; 	at mount.core$record_BANG_.invoke(core.cljc:73)
+; 	at mount.core$up$fn__435.invoke(core.cljc:81)
+; 	at mount.core$up.invokeStatic(core.cljc:80)
+; 	at mount.core$up.invoke(core.cljc:78)
+; 	at mount.core$bring.invokeStatic(core.cljc:247)
+; 	at mount.core$bring.invoke(core.cljc:239)
+; 	at mount.core$start.invokeStatic(core.cljc:289)
+; 	at mount.core$start.doInvoke(core.cljc:281)
+; 	at clojure.lang.RestFn.applyTo(RestFn.java:137)
+; 	at clojure.core$apply.invokeStatic(core.clj:665)
+; 	at clojure.core$apply.invoke(core.clj:660)
+; 	at mount.core$start_without.invokeStatic(core.cljc:409)
+; 	at mount.core$start_without.doInvoke(core.cljc:403)
+; 	at clojure.lang.RestFn.invoke(RestFn.java:408)
+; 	at user$start.invokeStatic(user.clj:22)
+; 	at user$start.invoke(user.clj:18)
+; 	at user$restart.invokeStatic(user.clj:33)
+; 	at user$restart.invoke(user.clj:29)
+; 	at user$eval26449.invokeStatic(NO_SOURCE_FILE:372)
+; 	at user$eval26449.invoke(NO_SOURCE_FILE:372)
+; 	at clojure.lang.Compiler.eval(Compiler.java:7177)
+; 	at nrepl.middleware.interruptible_eval$evaluator$run__15273$fn__15284.invoke(interruptible_eval.clj:106)
+; 	at nrepl.middleware.interruptible_eval$evaluator$run__15273.invoke(interruptible_eval.clj:101)
+; 	at nrepl.middleware.session$session_exec$session_loop__15356.invoke(session.clj:230)
+; 	at nrepl.SessionThread.run(SessionThread.java:21)
+; Caused by: java.lang.IllegalStateException: The file is locked: nio:/Users/sbhambey/Desktop/guestbook/guestbook_dev.db.mv.db [1.4.200/7]
+; 	at org.h2.mvstore.DataUtils.newIllegalStateException(DataUtils.java:950)
+; 	at org.h2.mvstore.FileStore.open(FileStore.java:172)
+; 	at org.h2.mvstore.MVStore.<init>(MVStore.java:381)
+; 	at org.h2.mvstore.MVStore$Builder.open(MVStore.java:3579)
+; 	at org.h2.mvstore.db.MVTableEngine$Store.open(MVTableEngine.java:170)
+; 	... 53 common frames omitted
+; Execution error (IllegalStateException) at org.h2.mvstore.DataUtils/newIllegalStateException (DataUtils.java:950).
+; The file is locked: nio:/Users/sbhambey/Desktop/guestbook/guestbook_dev.db.mv.db [1.4.200/7]
+clj꞉user꞉> lein test
+#function[clojure.core/test]
+clj꞉user꞉> (restart)
+; 1190614 ERROR com.zaxxer.hikari.pool.HikariPool - HikariPool-3 - Exception during pool initialization.
+; org.h2.jdbc.JdbcSQLNonTransientConnectionException: Database may be already in use: null. Possible solutions: close all other connection(s); use the server mode [90020-200]
+; 	at org.h2.message.DbException.getJdbcSQLException(DbException.java:622)
+; 	at org.h2.message.DbException.getJdbcSQLException(DbException.java:429)
+; 	at org.h2.message.DbException.get(DbException.java:194)
+; 	at org.h2.mvstore.db.MVTableEngine$Store.convertIllegalStateException(MVTableEngine.java:206)
+; 	at org.h2.mvstore.db.MVTableEngine$Store.open(MVTableEngine.java:182)
+; 	at org.h2.mvstore.db.MVTableEngine.init(MVTableEngine.java:103)
+; 	at org.h2.engine.Database.getPageStore(Database.java:2659)
+; 	at org.h2.engine.Database.open(Database.java:675)
+; 	at org.h2.engine.Database.openDatabase(Database.java:307)
+; 	at org.h2.engine.Database.<init>(Database.java:301)
+; 	at org.h2.engine.Engine.openSession(Engine.java:74)
+; 	at org.h2.engine.Engine.openSession(E
+ngine.java:192)
+; 	at org.h2.engine.Engine.createSessionAndValidate(Engine.java:171)
+; 	at org.h2.engine.Engine.createSession(Engine.java:166)
+; 	at org.h2.engine.Engine.createSession(Engine.java:29)
+; 	at org.h2.engine.SessionRemote.connectEmbeddedOrServer(SessionRemote.java:340)
+; 	at org.h2.jdbc.JdbcConnection.<init>(JdbcConnection.java:173)
+; 	at org.h2.jdbc.JdbcConnection.<init>(JdbcConnection.java:152)
+; 	at org.h2.Driver.connect(Driver.java:69)
+; 	at com.zaxxer.hikari.util.DriverDataSource.getConnection(DriverDataSource.java:121)
+; 	at com.zaxxer.hikari.pool.PoolBase.newConnection(PoolBase.java:358)
+; 	at com.zaxxer.hikari.pool.PoolBase.newPoolEntry(PoolBase.java:206)
+; 	at com.zaxxer.hikari.pool.HikariPool.createPoolEntry(HikariPool.java:477)
+; 	at com.zaxxer.hikari.pool.HikariPool.checkFailFast(HikariPool.java:560)
+; 	at com.zaxxer.hikari.pool.HikariPool.<init>(HikariPool.java:115)
+; 	at com.zaxxer.hikari.HikariDataSource.<init>(HikariDataSource.java:81)
+; 	at hikari_cp.core$make_datasource.invokeStatic(core.clj:268)
+; 	at hikari_cp.core$make_datasource.invoke(core.clj:265)
+; 	at conman.core$connect_BANG_.invokeStatic(core.clj:162)
+; 	at conman.core$connect_BANG_.invoke(core.clj:158)
+; 	at guestbook.db.core$fn__18239.invokeStatic(core.clj:10)
+; 	at guestbook.db.core$fn__18239.invoke(core.clj:9)
+; 	at mount.core$record_BANG_.invokeStatic(core.cljc:74)
+; 	at mount.core$record_BANG_.invoke(core.cljc:73)
+; 	at mount.core$up$fn__435.invoke(core.cljc:81)
+; 	at mount.core$up.invokeStatic(core.cljc:80)
+; 	at mount.core$up.invoke(core.cljc:78)
+; 	at mount.core$bring.invokeStatic(core.cljc:247)
+; 	at mount.core$bring.invoke(core.cljc:239)
+; 	at mount.core$start.invokeStatic(core.cljc:289)
+; 	at mount.core$start.doInvoke(core.cljc:281)
+; 	at clojure.lang.RestFn.applyTo(RestFn.java:137)
+; 	at clojure.core$apply.invokeStatic(core.clj:665)
+; 	at clojure.core$apply.invoke(core.clj:660)
+; 	at mount.core$start_without.invokeStatic(core.cljc:409)
+; 	at mount.core$start_without.doInvoke(core.cljc:403)
+; 	at clojure.lang.RestFn.invoke(RestFn.java:408)
+; 	at user$start.invokeStatic(user.clj:22)
+; 	at user$start.invoke(user.clj:18)
+; 	at user$restart.invokeStatic(user.clj:33)
+; 	at user$restart.invoke(user.clj:29)
+; 	at user$eval28829.invokeStatic(NO_SOURCE_FILE:516)
+; 	at user$eval28829.invoke(NO_SOURCE_FILE:516)
+; 	at clojure.lang.Compiler.eval(Compiler.java:7177)
+; 	at nrepl.middleware.interruptible_eval$evaluator$run__15273$fn__15284.invoke(interruptible_eval.clj:106)
+; 	at nrepl.middleware.interruptible_eval$evaluator$run__15273.invoke(interruptible_eval.clj:101)
+; 	at nrepl.middleware.session$session_exec$session_loop__15356.invoke(session.clj:230)
+; 	at nrepl.SessionThread.run(SessionThread.java:21)
+; Caused by: java.lang.IllegalStateException: The file is locked: nio:/Users/sbhambey/Desktop/guestbook/guestbook_dev.db.mv.db [1.4.200/7]
+; 	at org.h2.mvstore.DataUtils.newIllegalStateException(DataUtils.java:950)
+; 	at org.h2.mvstore.FileStore.open(FileStore.java:172)
+; 	at org.h2.mvstore.MVStore.<init>(MVStore.java:381)
+; 	at org.h2.mvstore.MVStore$Builder.open(MVStore.java:3579)
+; 	at org.h2.mvstore.db.MVTableEngine$Store.open(MVTableEngine.java:170)
+; 	... 53 common frames omitted
+; Execution error (IllegalStateException) at org.h2.mvstore.DataUtils/newIllegalStateException (DataUtils.java:950).
+; The file is locked: nio:/Users/sbhambey/Desktop/guestbook/guestbook_dev.db.mv.db [1.4.200/7]
+clj꞉user꞉> 
+; nREPL Connection was closed
+; Jacking in...
+; Connecting using "Leiningen" project type.
+; You can make Calva auto-select this.
+;   - See https://calva.io/connect-sequences/
+; 
+
+; Starting Jack-in: (cd /Users/sbhambey/Desktop/guestbook; lein update-in :dependencies conj '[nrepl,"1.3.1"]' -- update-in :plugins conj '[cider/cider-nrepl,"0.55.4"]' -- update-in '[:repl-options,:nrepl-middleware]' conj '["cider.nrepl/cider-middleware"]' -- with-profile +uberjar repl :headless)
+; Using host:port 127.0.0.1:62506 ...
+; Hooking up nREPL sessions ...
+; Connected session: clj
+; Evaluating code from settings: 'calva.autoEvaluateCode.onConnect.clj'
+nil
+clj꞉user꞉> 
+; Jack-in done.
+clj꞉user꞉> 
